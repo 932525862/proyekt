@@ -79,7 +79,7 @@
     to { stroke-dashoffset: 0; }
   }
   @keyframes marquee {
-    to { transform: translateX(-50%); }
+    to { transform: translateX(-25%); }
   }
   @keyframes rise {
     from { opacity: 0; transform: translateY(24px); }

@@ -320,4 +320,4 @@ export const applications: T[] = [
   { uz: "Sog'liqni saqlash", ru: "Здравоохранение", en: "Public health" },
 ];
 
-export const brands = ["Bruker", "Magritek", "KNAUER", "KERN & SOHN", "LGC Standards", "Copley Scientific"];
+export const brands = ["Zolix Instruments", "Infitek", "Copley Scientific", "ATAGO", "MZ-Analysentechnik GmbH", "Innova Biomed"];

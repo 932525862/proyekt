@@ -3,6 +3,7 @@ import { asc, eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db, ensureDb, schema } from "@/db";
 import type { ImageFit, Spec } from "@/db/schema";
+import { brands } from "@/lib/catalog";
 import { company, type T } from "./i18n";
 import type { Media } from "./media";
 
@@ -36,6 +37,7 @@ export type Category = {
 
 export const CATALOG_TAG = "catalog";
 export const SERVICES_TAG = "services";
+export const PARTNERS_TAG = "partners";
 export const SETTINGS_TAG = "settings";
 
 const media = (src: string | null, fit: ImageFit, alt: string): Media | undefined => (src ? { src, fit, alt } : undefined);
@@ -152,4 +154,15 @@ export async function getServicesSection(): Promise<ServicesSection> {
   await ensureDb();
   const row = await db.select().from(schema.settings).where(eq(schema.settings.key, "servicesSection")).get();
   return (row?.value ?? {}) as ServicesSection;
+}
+
+/** Bosh sahifadagi hamkorlar; sozlama saqlanmaguncha katalogdagi boshlang'ich ro'yxat ishlatiladi. */
+export async function getPartners(): Promise<string[]> {
+  "use cache";
+  cacheTag(PARTNERS_TAG);
+  cacheLife("max");
+  await ensureDb();
+  const row = await db.select().from(schema.settings).where(eq(schema.settings.key, "partners")).get();
+  const saved = row?.value;
+  return Array.isArray(saved) ? saved.filter((partner): partner is string => typeof partner === "string" && Boolean(partner.trim())) : brands;
 }

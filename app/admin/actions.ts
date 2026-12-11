@@ -9,7 +9,7 @@ import type { ImageFit, LeadStatus, Spec } from "@/db/schema";
 import { slugify } from "@/db/seed";
 import { requireAdmin } from "@/lib/admin-session";
 import { adminLogin, adminPassword, createSessionToken, loginEnabled, safeEqual, SESSION_COOKIE } from "@/lib/auth";
-import { CATALOG_TAG, SERVICES_TAG, SETTINGS_TAG } from "@/lib/data";
+import { CATALOG_TAG, PARTNERS_TAG, SERVICES_TAG, SETTINGS_TAG } from "@/lib/data";
 import { translateMissing, type TranslateItem } from "@/lib/gemini";
 import type { Locale, T } from "@/lib/i18n";
 import type { SpecKey } from "@/lib/specs";
@@ -399,6 +399,30 @@ export async function saveServicesSection(_: FormState, f: FormData): Promise<Fo
   updateTag(SERVICES_TAG);
   refresh();
   return done("Bo'lim matni saqlandi. Saytda darhol yangilandi.");
+}
+
+/** Hamkorlar ro'yxati: har bir qator bitta hamkor nomi. */
+export async function savePartners(_: FormState, f: FormData): Promise<FormState> {
+  await requireAdmin();
+  await ensureDb();
+  const lines = str(f, "partners").split(/\r?\n/).map((partner) => partner.trim()).filter(Boolean);
+  if (lines.length > 50) return { error: "Hamkorlar ro'yxatida 50 tadan ko'p nom bo'lmasin." };
+  if (lines.some((partner) => partner.length > 100)) return { error: "Har bir hamkor nomi 100 belgidan oshmasin." };
+  const seen = new Set<string>();
+  const unique = lines.filter((partner) => {
+    const key = partner.toLocaleLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  try {
+    await db.insert(schema.settings).values({ key: "partners", value: unique }).onConflictDoUpdate({ target: schema.settings.key, set: { value: unique } });
+  } catch (e) {
+    return fail(e);
+  }
+  updateTag(PARTNERS_TAG);
+  refresh();
+  return done("Hamkorlar saqlandi. Saytda darhol yangilandi.");
 }
 
 /* ───────────────────────── AI tarjima ───────────────────────── */

@@ -141,15 +141,31 @@ server {
     server_tokens off;
     client_max_body_size 20m;
 
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+
+    # Ildizdagi haqiqiy fayllar (app/ ichidagi robots.ts, sitemap.ts, manifest.ts, ikonkalar)
+    location = /robots.txt           { proxy_pass http://127.0.0.1:3000; }
+    location = /sitemap.xml          { proxy_pass http://127.0.0.1:3000; }
+    location = /manifest.webmanifest { proxy_pass http://127.0.0.1:3000; }
+    location = /favicon.ico          { proxy_pass http://127.0.0.1:3000; }
+    location = /icon.svg             { proxy_pass http://127.0.0.1:3000; }
+    location = /apple-icon.png       { proxy_pass http://127.0.0.1:3000; }
+
+    # Bot skanerlari (/.env, /.git, /wp-login.php, /README.md ...) Next.js'ga yetib bormasin:
+    # aks holda har bir soxta manzil [lang] sahifasining 404 javobi sifatida diskdagi keshga yoziladi.
+    # Ildizga yangi nuqtali fayl qo'shilsa, uni yuqoridagi ro'yxatga ham kiriting.
+    location ~ /\.(?!well-known/)                                { return 404; }
+    location ~ ^/[^/]*\.[^/]*$                                   { return 404; }
+    location ~* \.(php\d?|aspx?|jsp|cgi|env|ini|log|sql|bak|old|swp)$ { return 404; }
+
     location / {
         proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
     }
 }
 NGINX

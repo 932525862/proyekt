@@ -1,10 +1,11 @@
 /* eslint-disable @next/next/no-img-element -- ImageResponse (Satori) faqat oddiy <img> tegini qabul qiladi */
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { markSvg } from "./brand";
 import { company, siteUrl } from "./i18n";
+import { uploadsDir } from "./storage-paths";
 
 /** Ijtimoiy tarmoqlar uchun 1200×630 rasm (Telegram, Facebook, WhatsApp, LinkedIn, X) */
 export const ogSize = { width: 1200, height: 630 };
@@ -24,9 +25,23 @@ const markP = sharp(Buffer.from(markSvg({ dark: true }))).resize({ width: 220 })
 
 /** Rasmni (public/ yoki tashqi URL — masalan DigitalOcean Spaces) Satori qabul qiladigan PNG'ga o'giradi */
 export async function publicImage(src: string, width = 520) {
-  const input = /^https?:/.test(src) ? Buffer.from(await (await fetch(src)).arrayBuffer()) : join(process.cwd(), "public", src);
+  const input = /^https?:/.test(src)
+    ? Buffer.from(await (await fetch(src)).arrayBuffer())
+    : localImagePath(src);
   const buf = await sharp(input).resize({ width, height: width, fit: "inside", withoutEnlargement: true }).png().toBuffer();
   return toDataUrl(buf);
+}
+
+function localImagePath(src: string) {
+  const uploaded = src.startsWith("/uploads/");
+  const match = uploaded ? /^\/uploads\/(products|categories)\/([\w.-]+\.webp)$/.exec(src) : undefined;
+  if (uploaded && !match) throw new Error("Invalid uploaded image path");
+
+  const root = resolve(uploaded ? uploadsDir : join(process.cwd(), "public"));
+  const relative = uploaded && match ? join(match[1], match[2]) : src.replace(/^\/+/, "");
+  const filePath = resolve(root, relative);
+  if (!filePath.startsWith(`${root}${sep}`)) throw new Error("Invalid local image path");
+  return filePath;
 }
 
 type Props = {

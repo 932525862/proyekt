@@ -7,8 +7,8 @@ import { MoleculeNetwork } from "@/components/MoleculeNetwork";
 import { LabScene } from "@/components/LabScene";
 import { LeadForm } from "@/components/LeadForm";
 import { ProductImage } from "@/components/ProductImage";
-import { applications, brands } from "@/lib/catalog";
-import { getCatalog, getContacts, getFeatured, getServices, getServicesSection, modelCount } from "@/lib/data";
+import { applications } from "@/lib/catalog";
+import { getCatalog, getContacts, getFeatured, getPartners, getServices, getServicesSection, modelCount } from "@/lib/data";
 import { getDictionary, isLocale, tr } from "@/lib/i18n";
 import { blurProps, industries, pharmaFlow, photos } from "@/lib/media";
 import { faqPage } from "@/lib/seo";
@@ -45,7 +45,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const d = getDictionary(lang);
-  const [categories, featured, contacts, services, servicesSection] = await Promise.all([getCatalog(), getFeatured(), getContacts(), getServices(), getServicesSection()]);
+  const [categories, featured, contacts, services, servicesSection, partners] = await Promise.all([getCatalog(), getFeatured(), getContacts(), getServices(), getServicesSection(), getPartners()]);
   const options = categories.map((c) => ({ value: c.slug, label: tr(c.name, lang) }));
   const standards = [...new Set(categories.flatMap((c) => c.standards))];
 
@@ -119,18 +119,35 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* ================= BRANDS ================= */}
-      <section aria-label={d.brands} className="border-b border-line bg-card">
-        <div className={`${wrap} flex flex-col gap-5 py-8 md:flex-row md:items-center md:gap-12`}>
-          <span className="shrink-0 eyebrow text-muted">{d.brands}</span>
-          <ul className="grid flex-1 grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3 md:flex md:justify-between">
-            {brands.map((b) => (
-              <li key={b} className="text-xl font-semibold tracking-tight text-ink/60 transition-colors hover:text-ink sm:text-[1.4rem]">
-                {b}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {partners.length > 0 && (
+        <section aria-label={d.brands} className="overflow-hidden border-b border-line bg-card py-8">
+          <div className={wrap}>
+            <h2 className="eyebrow text-center text-muted">{d.brands}</h2>
+          </div>
+          <div className="relative mt-5 overflow-hidden py-1">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-card to-transparent sm:w-24" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-card to-transparent sm:w-24" />
+            <div className="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
+              {[0, 1, 2, 3].map((copy) => (
+                <ul
+                  key={copy}
+                  aria-hidden={copy > 0 ? true : undefined}
+                  className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+                >
+                  {partners.map((partner, index) => (
+                    <li
+                      key={`${partner}-${index}`}
+                      className="whitespace-nowrap text-xl font-semibold tracking-tight text-ink/60 transition-colors hover:text-ink sm:text-[1.4rem]"
+                    >
+                      {partner}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ================= PRODUCT LINES ================= */}
       <section className="py-20 lg:py-28">

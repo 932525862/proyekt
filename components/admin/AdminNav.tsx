@@ -13,6 +13,7 @@ const items = [
   { href: "/admin/products", label: "Mahsulotlar", icon: "package" },
   { href: "/admin/categories", label: "Yo'nalishlar", icon: "folders" },
   { href: "/admin/services", label: "Xizmatlar", icon: "wrench" },
+  { href: "/admin/partners", label: "Hamkorlar", icon: "users" },
   { href: "/admin/settings", label: "Sozlamalar", icon: "settings" },
 ];
 

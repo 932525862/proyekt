@@ -23,6 +23,7 @@ Lokal ma'lumotlar bazasi `.data/spectrum.db` faylida avtomatik yaratiladi va bir
 | **Mahsulotlar** | Qo'shish, tahrirlash, nusxa olish, saytda yashirish/ko'rsatish, o'chirish; rasm yuklash, texnik xususiyatlar (3 tilda), bosh sahifadagi "tanlangan" mahsulotlar |
 | **Yo'nalishlar** | Katalog bo'limlari: nom va tavsif 3 tilda, ishlab chiqaruvchi, standartlar, rasm; model guruhlari; yashirish yoki o'chirish |
 | **Xizmatlar** | Bosh sahifadagi xizmat kartochkalari: qo'shish, tahrirlash (3 tilda), ikon tanlash, tartibni surish, yashirish, o'chirish; bo'lim sarlavhasi va kirish matni |
+| **Hamkorlar** | Bosh sahifadagi hamkor nomlarini har birini alohida qatorda matn bilan boshqarish; bo'sh ro'yxat bilan bo'limni yashirish |
 | **Sozlamalar** | Telefon, email, Telegram/Instagram/Facebook havolalari; tizim holati |
 
 Admin paneldagi har bir o'zgarish saytda **darhol** ko'rinadi (qayta deploy kerak emas).
@@ -90,7 +91,7 @@ Deploy sozlamasi [.do/app.yaml](.do/app.yaml) da. U `main` branch'dan Node.js se
 ```
 app/
   [lang]/                    sayt (uz / ru / en): bosh sahifa, katalog, yo'nalish sahifalari, OG rasmlar
-  admin/                     admin panel (login, zayavkalar, mahsulotlar, yo'nalishlar, sozlamalar)
+  admin/                     admin panel (login, zayavkalar, mahsulotlar, yo'nalishlar, xizmatlar, hamkorlar, sozlamalar)
   admin/actions.ts           admin amallari (saqlash, o'chirish, ...)
   api/lead/route.ts          sayt formasi → bazaga + Telegram
   api/health/route.ts        DigitalOcean readiness: libSQL ulanishi va boshlang'ich schema

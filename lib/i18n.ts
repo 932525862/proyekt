@@ -36,8 +36,8 @@ const uz = {
   meta: {
     title: "Spectrum Peak LLC — analitik uskunalar va reagentlar",
     description:
-      "Toshkentda analitik laboratoriya uskunalari: Bruker, Magritek, KNAUER, KERN, LGC, Copley. Yetkazib berish, o'rnatish, IQ/OQ validatsiya va o'qitish.",
-    keywords: ["laboratoriya uskunalari", "analitik uskunalar Toshkent", "mass-spektrometr", "YaMR spektrometr", "HPLC tizimlari", "analitik tarozi", "dissolyutsiya testeri", "laboratoriya reagentlari", "standart namunalar ISO 17034", "Bruker O'zbekiston", "KERN tarozilari", "Copley Scientific"],
+      "Toshkentda Zolix Instruments, Infitek, Copley Scientific, ATAGO, MZ-Analysentechnik GmbH va Innova Biomed uskunalari. Yetkazib berish, o‘rnatish, IQ/OQ validatsiyasi va xodimlarni o‘qitish.",
+    keywords: ["laboratoriya uskunalari", "analitik uskunalar Toshkent", "mass-spektrometr", "YaMR spektrometr", "HPLC tizimlari", "analitik tarozi", "dissolyutsiya testeri", "laboratoriya reagentlari", "standart namunalar ISO 17034", "Zolix Instruments O'zbekiston", "Infitek O'zbekiston", "Copley Scientific", "ATAGO O'zbekiston", "MZ-Analysentechnik GmbH", "Innova Biomed O'zbekiston"],
     tagline: "Analitik uskunalar · Reagentlar · Servis",
   },
   nav: {
@@ -58,7 +58,7 @@ const uz = {
     title1: "Laboratoriyangiz uchun",
     titleEm: "aniqlik",
     title2: "— uskunadan reagentgacha.",
-    text: "Bruker, Magritek, KNAUER, KERN, LGC va Copley Scientific mahsulotlarini yetkazib beramiz, o'rnatamiz, validatsiya qilamiz va xodimlaringizni o'qitamiz. Bitta hamkor — butun analitik zanjir.",
+    text: "Zolix Instruments, Infitek, Copley Scientific, ATAGO, MZ-Analysentechnik GmbH, Innova Biomed mahsulotlarini yetkazib beramiz, o‘rnatamiz, validatsiya qilamiz va xodimlaringizni o‘qitamiz. Bitta hamkor — butun analitik zanjir.",
     primary: "Katalogni ko'rish",
     secondary: "Mutaxassis bilan gaplashish",
     gridCaption: "Mahsulot yo'nalishlari — elementni tanlang",
@@ -212,8 +212,8 @@ const ru: Dictionary = {
   meta: {
     title: "Spectrum Peak LLC — аналитическое оборудование и реактивы",
     description:
-      "Аналитическое оборудование в Ташкенте: Bruker, Magritek, KNAUER, KERN, LGC, Copley. Поставка, монтаж, валидация IQ/OQ и обучение персонала.",
-    keywords: ["лабораторное оборудование Ташкент", "аналитическое оборудование Узбекистан", "масс-спектрометр", "ЯМР спектрометр", "ВЭЖХ", "аналитические весы", "тестер растворения", "лабораторные реактивы", "стандартные образцы ISO 17034", "Bruker Узбекистан", "весы KERN", "Copley Scientific"],
+      "Аналитическое оборудование в Ташкенте от Zolix Instruments, Infitek, Copley Scientific, ATAGO, MZ-Analysentechnik GmbH и Innova Biomed. Поставка, установка, валидация IQ/OQ и обучение персонала.",
+    keywords: ["лабораторное оборудование Ташкент", "аналитическое оборудование Узбекистан", "масс-спектрометр", "ЯМР спектрометр", "ВЭЖХ", "аналитические весы", "тестер растворения", "лабораторные реактивы", "стандартные образцы ISO 17034", "Zolix Instruments Узбекистан", "Infitek Узбекистан", "Copley Scientific", "ATAGO Узбекистан", "MZ-Analysentechnik GmbH", "Innova Biomed Узбекистан"],
     tagline: "Аналитическое оборудование · Реактивы · Сервис",
   },
   nav: {
@@ -386,8 +386,8 @@ const en: Dictionary = {
   meta: {
     title: "Spectrum Peak LLC — Analytical Instruments & Reagents",
     description:
-      "Analytical lab instruments in Tashkent, Uzbekistan: Bruker, Magritek, KNAUER, KERN, LGC and Copley. Supply, installation, IQ/OQ validation and training.",
-    keywords: ["laboratory equipment Uzbekistan", "analytical instruments Tashkent", "mass spectrometer", "benchtop NMR", "HPLC systems", "analytical balance", "dissolution tester", "lab reagents", "ISO 17034 reference materials", "Bruker distributor Uzbekistan", "KERN balances", "Copley Scientific"],
+      "Analytical instruments in Tashkent from Zolix Instruments, Infitek, Copley Scientific, ATAGO, MZ-Analysentechnik GmbH and Innova Biomed. Supply, installation, IQ/OQ validation and staff training.",
+    keywords: ["laboratory equipment Uzbekistan", "analytical instruments Tashkent", "mass spectrometer", "benchtop NMR", "HPLC systems", "analytical balance", "dissolution tester", "lab reagents", "ISO 17034 reference materials", "Zolix Instruments Uzbekistan", "Infitek Uzbekistan", "Copley Scientific", "ATAGO Uzbekistan", "MZ-Analysentechnik GmbH", "Innova Biomed Uzbekistan"],
     tagline: "Analytical instruments · Reagents · Service",
   },
   nav: {

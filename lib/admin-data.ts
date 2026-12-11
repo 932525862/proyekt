@@ -2,6 +2,7 @@ import "server-only";
 import { and, asc, count, desc, eq, gte, like, or, sql, type SQL } from "drizzle-orm";
 import { connection } from "next/server";
 import { db, ensureDb, schema } from "@/db";
+import { brands } from "@/lib/catalog";
 import type { LeadStatus } from "@/db/schema";
 
 /** Admin uchun: keshsiz, yashirilganlar ham ko'rinadi. connection() — har doim so'rov vaqtida bajariladi */
@@ -131,4 +132,10 @@ export async function savedServicesSection() {
   await ready();
   const row = await db.select().from(schema.settings).where(eq(schema.settings.key, "servicesSection")).get();
   return (row?.value ?? {}) as { title?: { uz: string; ru: string; en: string }; text?: { uz: string; ru: string; en: string } };
+}
+
+export async function savedPartners(): Promise<string[]> {
+  await ready();
+  const row = await db.select().from(schema.settings).where(eq(schema.settings.key, "partners")).get();
+  return Array.isArray(row?.value) ? row.value.filter((partner): partner is string => typeof partner === "string") : brands;
 }
